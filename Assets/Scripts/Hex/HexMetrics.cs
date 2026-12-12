@@ -11,9 +11,6 @@ namespace FSangou11.Hex
         /// <summary>内切圆半径。</summary>
         public const float InnerRadius = OuterRadius * 0.86602540f;
 
-        /// <summary>每个高度层的垂直距离。</summary>
-        public const float ElevationStep = 0.35f;
-
         /// <summary>Pointy-top 第 index 个顶点（局部坐标，y=0）。</summary>
         public static Vector3 Corner(int index)
         {

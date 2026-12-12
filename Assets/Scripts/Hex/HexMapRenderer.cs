@@ -8,7 +8,7 @@ namespace FSangou11.Hex
     {
         public HexMap Map;
         public Material TerrainMaterial;
-        public int ChunkSize = 14;
+        public int ChunkSize = 20;
 
         readonly List<GameObject> chunks = new List<GameObject>();
 
@@ -55,7 +55,9 @@ namespace FSangou11.Hex
             mesh.SetVertices(builder.Vertices);
             mesh.SetTriangles(builder.Triangles, 0);
             mesh.SetColors(builder.Colors);
+            mesh.SetUVs(0, builder.Uvs);
             mesh.RecalculateNormals();
+            mesh.RecalculateTangents();   // 法线贴图需要切线空间
             mesh.RecalculateBounds();
 
             GameObject go = new GameObject("HexChunk");
@@ -63,8 +65,9 @@ namespace FSangou11.Hex
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             MeshRenderer mr = go.AddComponent<MeshRenderer>();
             mr.sharedMaterial = TerrainMaterial;
-            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            mr.receiveShadows = false;
+            // 受光管线：地形既接收实时阴影（山体/立绘投影），也投射阴影（山峦自遮蔽）。
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            mr.receiveShadows = true;
             chunks.Add(go);
         }
 

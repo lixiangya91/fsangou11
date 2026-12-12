@@ -20,9 +20,14 @@ namespace FSangou11.Hex
         /// <summary>渲染用顶面高度（世界 Y）。</summary>
         public float TopY;
 
+        /// <summary>台地每层高度（世界单位）：平原 0、森林 1 层、丘陵 2 层、山地 3 层。</summary>
+        public const float ReliefStep = 0.26f;
+
         public void RecalculateTopY()
         {
-            TopY = TerrainInfo.BaseHeight(Terrain) + Elevation * HexMetrics.ElevationStep;
+            // 地形轻度起伏（台地）：按地形层级给基准高度，水面保持 0（海平面）。
+            // 必须为 DefaultElevation 的确定性函数，读档重生成时地形才能保持一致。
+            TopY = TerrainInfo.IsWater(Terrain) ? 0f : Elevation * ReliefStep;
         }
 
         public bool HasRiver(int dir)

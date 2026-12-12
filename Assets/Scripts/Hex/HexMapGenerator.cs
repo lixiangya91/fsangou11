@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace FSangou11.Hex
 {
@@ -26,6 +27,14 @@ namespace FSangou11.Hex
                     map.Add(cell);
                 }
             }
+
+            // 第二趟：地图已完整，用连续高度场刷新顶面高度，使拾取/标签/树丛/相机包围盒与实际渲染曲面一致。
+            foreach (HexCell cell in map.Cells)
+            {
+                Vector3 p = cell.Coordinates.ToWorld(HexMetrics.OuterRadius, 0f);
+                cell.TopY = HexTerrainField.HeightAt(map, p.x, p.z);
+            }
+
             return map;
         }
     }

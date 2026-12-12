@@ -58,7 +58,7 @@ namespace FSangou11.Battle
         {
             if (!InBounds(c)) return false;
             TerrainType t = TerrainAt(c);
-            return t != TerrainType.Water && t != TerrainType.Shallow && t != TerrainType.Mountain;
+            return t != TerrainType.Water && t != TerrainType.Shallow && t != TerrainType.Mountain && t != TerrainType.River;
         }
 
         public float TerrainDefenseAt(HexCoordinates c)

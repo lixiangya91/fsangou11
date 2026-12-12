@@ -14,7 +14,8 @@ namespace FSangou11.Hex
         Marsh = 6,      // 湿地
         Shallow = 7,    // 浅滩
         Water = 8,      // 水域
-        Wasteland = 9   // 荒地
+        Wasteland = 9,  // 荒地
+        River = 10      // 河流
     }
 
     /// <summary>地形元数据：字符映射、显示名、颜色、高度。</summary>
@@ -34,6 +35,7 @@ namespace FSangou11.Hex
                 case '-': return TerrainType.Shallow;
                 case '~': return TerrainType.Water;
                 case 'x': return TerrainType.Wasteland;
+                case 'r': return TerrainType.River;
                 default: return TerrainType.Plain;
             }
         }
@@ -52,25 +54,27 @@ namespace FSangou11.Hex
                 case TerrainType.Shallow: return "浅滩";
                 case TerrainType.Water: return "水域";
                 case TerrainType.Wasteland: return "荒地";
+                case TerrainType.River: return "河流";
                 default: return "未知";
             }
         }
 
-        /// <summary>地形基准色（0~1）。</summary>
+        /// <summary>地形基准色（0~1）。全 3D 半写实彩色插画：饱和明快，绿/蓝/褐分明。</summary>
         public static Color TerrainColor(TerrainType t)
         {
             switch (t)
             {
-                case TerrainType.Plain: return new Color(0.545f, 0.675f, 0.353f);
-                case TerrainType.Grassland: return new Color(0.616f, 0.718f, 0.376f);
-                case TerrainType.Forest: return new Color(0.239f, 0.451f, 0.239f);
-                case TerrainType.Hill: return new Color(0.549f, 0.521f, 0.302f);
-                case TerrainType.Mountain: return new Color(0.451f, 0.420f, 0.400f);
-                case TerrainType.Desert: return new Color(0.820f, 0.741f, 0.502f);
-                case TerrainType.Marsh: return new Color(0.400f, 0.518f, 0.435f);
-                case TerrainType.Shallow: return new Color(0.451f, 0.616f, 0.702f);
-                case TerrainType.Water: return new Color(0.196f, 0.376f, 0.616f);
-                case TerrainType.Wasteland: return new Color(0.502f, 0.451f, 0.353f);
+                case TerrainType.Plain: return new Color(0.45f, 0.73f, 0.34f);   // 明亮草绿
+                case TerrainType.Grassland: return new Color(0.33f, 0.67f, 0.25f); // 饱和青绿
+                case TerrainType.Forest: return new Color(0.18f, 0.45f, 0.18f);    // 深绿
+                case TerrainType.Hill: return new Color(0.60f, 0.49f, 0.29f);      // 褐
+                case TerrainType.Mountain: return new Color(0.56f, 0.48f, 0.40f);  // 岩石褐灰
+                case TerrainType.Desert: return new Color(0.91f, 0.79f, 0.49f);    // 金黄
+                case TerrainType.Marsh: return new Color(0.42f, 0.60f, 0.44f);     // 苔绿
+                case TerrainType.Shallow: return new Color(0.55f, 0.82f, 0.88f);   // 浅青蓝
+                case TerrainType.Water: return new Color(0.25f, 0.55f, 0.80f);     // 湖蓝
+                case TerrainType.Wasteland: return new Color(0.70f, 0.60f, 0.44f); // 黄褐
+                case TerrainType.River: return new Color(0.16f, 0.43f, 0.74f);     // 深蓝
                 default: return Color.gray;
             }
         }
@@ -87,21 +91,21 @@ namespace FSangou11.Hex
             }
         }
 
-        /// <summary>地貌基准高度（水域低于海平面）。</summary>
-        public static float BaseHeight(TerrainType t)
+        public static bool IsWater(TerrainType t)
+        {
+            return t == TerrainType.Water || t == TerrainType.Shallow || t == TerrainType.River;
+        }
+
+        /// <summary>水面高光强度（写入顶点 alpha，作为着色器滚动高光的遮罩）。</summary>
+        public static float WaterHighlight(TerrainType t)
         {
             switch (t)
             {
-                case TerrainType.Water: return -0.30f;
-                case TerrainType.Shallow: return -0.14f;
-                case TerrainType.Marsh: return -0.03f;
+                case TerrainType.River: return 1.00f;
+                case TerrainType.Water: return 0.45f;
+                case TerrainType.Shallow: return 0.22f;
                 default: return 0f;
             }
-        }
-
-        public static bool IsWater(TerrainType t)
-        {
-            return t == TerrainType.Water || t == TerrainType.Shallow;
         }
     }
 }

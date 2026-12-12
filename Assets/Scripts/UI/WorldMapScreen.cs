@@ -19,7 +19,10 @@ namespace FSangou11.UI
         HexMapCamera cameraController;
         WorldMapHud hud;
         MapLabelLayer labels;
+        MapDecorationLayer decorations;
         CityPanel cityPanel;
+        Material terrainMaterial;
+        Light sunLight;
 
         bool mapBuilt;
         bool labelsBuilt;
@@ -67,6 +70,27 @@ namespace FSangou11.UI
             cityPanel.Setup(ctx, turnManager);
             cityPanel.Build(root);
             cityPanel.AttackRequested += OnAttackRequested;
+            GameEventBus.Subscribe(GameEvents.MonthAdvanced, OnMonthAdvanced);
+        }
+
+        void OnMonthAdvanced(object payload)
+        {
+            ApplySeason();
+        }
+
+        void OnDestroy()
+        {
+            GameEventBus.Unsubscribe(GameEvents.MonthAdvanced, OnMonthAdvanced);
+        }
+
+        /// <summary>按当前游戏月份套用季节外观（地形配色、天光、立绘调色）。</summary>
+        void ApplySeason()
+        {
+            if (ctx == null) return;
+            Art.Season season = Art.SeasonInfo.FromMonth(ctx.Month);
+            Art.SeasonInfo.ApplyToMaterial(terrainMaterial, season);
+            Art.SeasonInfo.ApplyToEnvironment(season, cam, sunLight);
+            if (decorations != null) decorations.ApplySeason(season);
         }
 
         void OnAttackRequested(CityState from, CityState target, Characters.GeneralData commander, int troops)
@@ -104,9 +128,11 @@ namespace FSangou11.UI
             if (mapBuilt || ctx == null || ctx.Map == null) return;
             mapBuilt = true;
 
+            sunLight = EnsureLighting();
+
             mapRoot = new GameObject("HexMapRoot");
             mapRenderer = mapRoot.AddComponent<HexMapRenderer>();
-            Material terrainMaterial = Art.MaterialFactory.CreateTerrainMaterial();
+            terrainMaterial = Art.MaterialFactory.CreateTerrainMaterial();
             mapRenderer.Render(ctx.Map, terrainMaterial);
 
             if (cam != null)
@@ -115,7 +141,7 @@ namespace FSangou11.UI
                 if (cameraController == null) cameraController = cam.gameObject.AddComponent<HexMapCamera>();
 
                 cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color(0.043f, 0.055f, 0.090f, 1f);
+                cam.backgroundColor = new Color(0.55f, 0.78f, 0.95f, 1f);   // 天蓝底
                 cam.fieldOfView = 45f;
                 cam.nearClipPlane = 0.1f;
                 cam.farClipPlane = 1400f;
@@ -127,9 +153,41 @@ namespace FSangou11.UI
 
                 cameraController.FocusMin = new Vector2(bounds.min.x - 4f, bounds.min.z - 4f);
                 cameraController.FocusMax = new Vector2(bounds.max.x + 4f, bounds.max.z + 4f);
-                cameraController.Distance = Mathf.Clamp(span * 1.15f, 16f, 180f);
+                cameraController.Distance = Mathf.Clamp(span * 1.15f, 16f, 280f);
                 cameraController.SnapToFocus(center);
             }
+
+            decorations = new GameObject("MapDecorations").AddComponent<MapDecorationLayer>();
+            decorations.transform.SetParent(transform, false);
+            decorations.Build(ctx.Map, cam);
+
+            ApplySeason();
+        }
+
+        /// <summary>
+        /// 建立受光管线所需光照：方向光（软阴影）+ 平坦环境光，并强制开启实时阴影。
+        /// </summary>
+        Light EnsureLighting()
+        {
+            QualitySettings.shadows = ShadowQuality.All;
+            QualitySettings.shadowResolution = ShadowResolution.High;
+            QualitySettings.shadowDistance = 320f;
+
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.42f, 0.47f, 0.52f);   // 天光灰蓝
+            RenderSettings.ambientIntensity = 1f;
+
+            GameObject lightGo = new GameObject("MapDirectionalLight");
+            Light light = lightGo.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.color = new Color(1.00f, 0.97f, 0.90f);   // 略暖阳光
+            light.intensity = 1.1f;
+            light.shadows = LightShadows.Soft;
+            light.shadowStrength = 0.72f;
+            light.shadowBias = 0.04f;
+            light.shadowNormalBias = 0.4f;
+            lightGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            return light;
         }
 
         Bounds ComputeWorldBounds()

@@ -8,15 +8,19 @@ namespace FSangou11.Hex
         public bool ControlsEnabled = true;
 
         public Vector3 Focus = Vector3.zero;
-        public float Yaw = 35f;
+        // 默认正北朝上、略带俯角的立体视角，进入大地图即是一幅斜看的 3D 山川。
+        public float Yaw = 0f;
         public float Pitch = 52f;
         public float Distance = 22f;
 
         public float MinDistance = 7f;
-        public float MaxDistance = 190f;
+        public float MaxDistance = 320f;
         public float PanSpeed = 22f;
         public float RotateSpeed = 90f;
+        public float OrbitSpeed = 4f;      // 右键拖拽旋转灵敏度（度/像素）
         public float ZoomStep = 6f;
+        public float MinPitch = 18f;
+        public float MaxPitch = 85f;
 
         public Vector2 FocusMin = new Vector2(-40f, -40f);
         public Vector2 FocusMax = new Vector2(40f, 40f);
@@ -40,9 +44,18 @@ namespace FSangou11.Hex
             float speedScale = Mathf.Max(0.35f, Distance / 22f);
             Focus += (forward * v + right * h) * (PanSpeed * speedScale * dt);
 
-            if (Input.GetMouseButton(2) || (Input.GetMouseButton(0) && Input.GetKey(KeyCode.LeftAlt)))
+            // 中键拖拽平移
+            if (Input.GetMouseButton(2))
             {
                 Focus -= (right * Input.GetAxis("Mouse X") + forward * Input.GetAxis("Mouse Y")) * (0.6f * speedScale);
+            }
+
+            // 右键拖拽：轨道旋转（水平转向 + 俯仰）
+            if (Input.GetMouseButton(1))
+            {
+                Yaw += Input.GetAxis("Mouse X") * OrbitSpeed;
+                Pitch -= Input.GetAxis("Mouse Y") * OrbitSpeed;
+                Pitch = Mathf.Clamp(Pitch, MinPitch, MaxPitch);
             }
 
             float scroll = Input.GetAxis("Mouse ScrollWheel");
