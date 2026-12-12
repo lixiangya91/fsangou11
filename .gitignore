@@ -41,6 +41,12 @@ smoke_test_report.txt
 *.stackdump
 sysinfo.txt
 
+# ---- 预览截图（生成物）----
+/Screenshots/
+
+# ---- AI 设计文档 ----
+.trae/documents/
+
 # ---- 操作系统 ----
 .DS_Store
 Thumbs.db
