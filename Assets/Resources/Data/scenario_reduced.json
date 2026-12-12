@@ -1,0 +1,106 @@
+{
+  "id": "scenario_reduced",
+  "name": "群雄割据 · 中原（六边形精简地图）",
+  "description": "建安初年。曹操迎天子于许都，袁绍据河北，吕布反复于徐州，刘备辗转寄身，董卓余党盘踞关中。本剧本以六边形地图重构中原，包含十二座城池、四处关津与七方势力。\n\n（数据结构已预留扩展位，可替换为完整全国地图。）",
+  "playerFactionId": "caocao",
+  "width": 24,
+  "height": 16,
+  "terrainRows": [
+    "^^hhddddd.,,.,..,..-~~~~",
+    "^^h^ddddd..,..,.,,.-~~~~",
+    "^^hh.,h.,f.wf.h.,h.-~~~~",
+    "^^hhf.wf.h.,h.,f.wf-~~~~",
+    "^^^hh.,h.,f.wf.h.,h-~~~~",
+    "^^^h,f.wf.h.,h.,f.w-~~~~",
+    "^^h^.h.,h.,f.wf.h.,-~~~~",
+    "^^h^.,f.wf.h.,h.,f.-~~~~",
+    "^^hhf.h.,h.,f.wf.h.-~~~~",
+    "^^hhh.,f.wf.h.,h.,f-~~~~",
+    "^^^hwf.h.,h.,f.wf.h-~~~~",
+    "^^hh,h.,f.wf.h.,h.,-~~~~",
+    "^^h^.wf.h.,h.,f.wf.-~~~~",
+    "^^hh--w--w--w-w--w--~~~~",
+    "^^hhw--w-w--w--w--w-~~~~",
+    "^^^hw--w--w--w-w--w-~~~~"
+  ],
+  "cities": [
+    {
+      "id": "xuchang", "name": "许昌", "type": "City", "factionId": "caocao",
+      "col": 12, "row": 6, "gold": 3200, "food": 12000, "troops": 18000,
+      "maxTroops": 40000, "morale": 82, "durability": 5200, "maxDurability": 5200,
+      "generals": ["caocao", "xunyu", "guojia", "dianwei", "yujin"]
+    },
+    {
+      "id": "chenliu", "name": "陈留", "type": "City", "factionId": "caocao",
+      "col": 14, "row": 4, "gold": 1800, "food": 8000, "troops": 9000,
+      "maxTroops": 30000, "morale": 74, "durability": 4000, "maxDurability": 4000,
+      "generals": ["xiahoudun", "xiahouyuan"]
+    },
+    {
+      "id": "puyang", "name": "濮阳", "type": "City", "factionId": "caocao",
+      "col": 15, "row": 2, "gold": 1500, "food": 7000, "troops": 8000,
+      "maxTroops": 28000, "morale": 70, "durability": 3800, "maxDurability": 3800,
+      "generals": ["caoren", "lejin", "lidian"]
+    },
+    {
+      "id": "ye", "name": "邺", "type": "City", "factionId": "yuanshao",
+      "col": 13, "row": 1, "gold": 3400, "food": 14000, "troops": 20000,
+      "maxTroops": 42000, "morale": 84, "durability": 5400, "maxDurability": 5400,
+      "generals": ["yuanshao", "yanliang", "wenchou", "jushou", "tianfeng"]
+    },
+    {
+      "id": "pingyuan", "name": "平原", "type": "City", "factionId": "yuanshao",
+      "col": 17, "row": 3, "gold": 1400, "food": 6500, "troops": 7500,
+      "maxTroops": 26000, "morale": 68, "durability": 3600, "maxDurability": 3600,
+      "generals": ["zhanghe", "gaolan"]
+    },
+    {
+      "id": "xiapi", "name": "下邳", "type": "City", "factionId": "lvbu",
+      "col": 16, "row": 8, "gold": 2200, "food": 9000, "troops": 13000,
+      "maxTroops": 34000, "morale": 66, "durability": 4400, "maxDurability": 4400,
+      "generals": ["lvbu", "chenkong", "gaoshun", "zhangliao"]
+    },
+    {
+      "id": "xiaopei", "name": "小沛", "type": "City", "factionId": "lvbu",
+      "col": 14, "row": 7, "gold": 900, "food": 4200, "troops": 5000,
+      "maxTroops": 22000, "morale": 58, "durability": 3000, "maxDurability": 3000,
+      "generals": ["houcheng"]
+    },
+    {
+      "id": "runan", "name": "汝南", "type": "City", "factionId": "liubei",
+      "col": 10, "row": 9, "gold": 1100, "food": 5200, "troops": 6000,
+      "maxTroops": 24000, "morale": 76, "durability": 3400, "maxDurability": 3400,
+      "generals": ["liubei", "guanyu", "zhangfei", "jianyong", "sunqian"]
+    },
+    {
+      "id": "changan", "name": "长安", "type": "City", "factionId": "dongzhuo",
+      "col": 5, "row": 5, "gold": 2600, "food": 10000, "troops": 15000,
+      "maxTroops": 38000, "morale": 62, "durability": 5000, "maxDurability": 5000,
+      "generals": ["dongzhuo", "liru", "huaxiong"]
+    },
+    {
+      "id": "luoyang", "name": "洛阳", "type": "City", "factionId": "dongzhuo",
+      "col": 9, "row": 4, "gold": 1200, "food": 5000, "troops": 7000,
+      "maxTroops": 30000, "morale": 48, "durability": 3200, "maxDurability": 4200,
+      "generals": ["zhangji", "fanchou"]
+    },
+    {
+      "id": "wan", "name": "宛", "type": "City", "factionId": "zhangxiu",
+      "col": 7, "row": 8, "gold": 1600, "food": 7000, "troops": 9000,
+      "maxTroops": 28000, "morale": 72, "durability": 3800, "maxDurability": 3800,
+      "generals": ["zhangxiu", "jiaxu", "hucheer"]
+    },
+    {
+      "id": "shouchun", "name": "寿春", "type": "City", "factionId": "yuanshu",
+      "col": 12, "row": 11, "gold": 2000, "food": 8800, "troops": 11000,
+      "maxTroops": 32000, "morale": 60, "durability": 4200, "maxDurability": 4200,
+      "generals": ["yuanshu", "jiling", "yanxiang"]
+    }
+  ],
+  "buildings": [
+    { "id": "sishui", "name": "汜水关", "type": "Pass", "col": 7, "row": 4 },
+    { "id": "hulao", "name": "虎牢关", "type": "Pass", "col": 8, "row": 4 },
+    { "id": "baima", "name": "白马津", "type": "Port", "col": 19, "row": 5 },
+    { "id": "guandu", "name": "官渡", "type": "Base", "col": 15, "row": 5 }
+  ]
+}

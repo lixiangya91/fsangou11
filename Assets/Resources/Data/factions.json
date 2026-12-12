@@ -1,0 +1,100 @@
+{
+  "factions": [
+    {
+      "id": "caocao",
+      "name": "曹操",
+      "leader": "caocao",
+      "color": "#3B6FD6",
+      "capital": "xuchang",
+      "description": "迎天子于许都，奉天子以令不臣。兵精粮足，人才济济。"
+    },
+    {
+      "id": "yuanshao",
+      "name": "袁绍",
+      "leader": "yuanshao",
+      "color": "#C0392B",
+      "capital": "ye",
+      "description": "四世三公，门多故吏，据河北四州之地，带甲十万。"
+    },
+    {
+      "id": "lvbu",
+      "name": "吕布",
+      "leader": "lvbu",
+      "color": "#8E44AD",
+      "capital": "xiapi",
+      "description": "人中吕布，马中赤兔。勇冠三军而无谋。"
+    },
+    {
+      "id": "liubei",
+      "name": "刘备",
+      "leader": "liubei",
+      "color": "#27AE60",
+      "capital": "runan",
+      "description": "汉室宗亲，仁德著于四海。虽寄人篱下，然英雄之志不改。"
+    },
+    {
+      "id": "dongzhuo",
+      "name": "董卓",
+      "leader": "dongzhuo",
+      "color": "#8C6D3F",
+      "capital": "changan",
+      "description": "西凉豪强，挟天子而迁都长安，焚洛阳，暴虐无道。"
+    },
+    {
+      "id": "zhangxiu",
+      "name": "张绣",
+      "leader": "zhangxiu",
+      "color": "#16A085",
+      "capital": "wan",
+      "description": "骠骑将军张济之侄，屯兵宛城，用贾诩之谋。"
+    },
+    {
+      "id": "yuanshu",
+      "name": "袁术",
+      "leader": "yuanshu",
+      "color": "#C8A428",
+      "capital": "shouchun",
+      "description": "袁氏嫡子，据淮南之地，僭号称帝，为天下所弃。"
+    },
+    {
+      "id": "sunce",
+      "name": "孙策",
+      "leader": "sunce",
+      "color": "#E67E22",
+      "capital": "jianye",
+      "description": "江东小霸王。转斗千里，尽有江东六郡，兵锋正盛。"
+    },
+    {
+      "id": "liubiao",
+      "name": "刘表",
+      "leader": "liubiao",
+      "color": "#2980B9",
+      "capital": "xiangyang",
+      "description": "汉室宗亲，据荆州八郡，带甲十余万。守成之主，坐观时变。"
+    },
+    {
+      "id": "liuzhang",
+      "name": "刘璋",
+      "leader": "liuzhang",
+      "color": "#9B59B6",
+      "capital": "chengdu",
+      "description": "益州牧刘焉之子。承父之业，据天府之国，然暗弱多疑。"
+    },
+    {
+      "id": "mateng",
+      "name": "马腾",
+      "leader": "mateng",
+      "color": "#D35400",
+      "capital": "wuwei",
+      "description": "伏波将军马援之后。雄据西凉，与韩遂结盟，铁骑纵横。"
+    },
+    {
+      "id": "gongsunzan",
+      "name": "公孙瓒",
+      "leader": "gongsunzan",
+      "color": "#7F8C8D",
+      "capital": "ji",
+      "description": "白马将军。据幽州之地，以白马义从威震塞外。"
+    }
+  ]
+}

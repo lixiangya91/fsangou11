@@ -1,0 +1,47 @@
+# ---- Unity 生成目录 ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ---- IDE / 生成工程文件 ----
+.vs/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ---- 构建产物 ----
+*.apk
+*.aab
+*.unitypackage
+*.app
+ExportedObj/
+crashlytics-build.properties
+
+# ---- 本地运行/冒烟产物 ----
+smoke_*.log
+unity_compile.log
+smoke_test_report.txt
+*.stackdump
+sysinfo.txt
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
